@@ -122,13 +122,15 @@
       "title": "First horse",
       "group": "purchases",
       "owner": "Ula",
-      "status": "done"
+      "status": "done",
+      "kind": "horse"
     },
     {
       "title": "Second horse",
       "group": "purchases",
       "owner": "Ula",
-      "status": "todo"
+      "status": "todo",
+      "kind": "horse"
     },
     {
       "title": "Order outfits",
