@@ -19,7 +19,7 @@ body{margin:0;background:linear-gradient(var(--deep) 0,var(--deep) 100vh,var(--b
 h1,h2,h3{margin:0;font-weight:500}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 button{font:inherit;color:inherit}
-.btn{min-height:44px;padding:0 1rem;border:1px solid var(--line);background:rgba(10,27,46,.6);color:var(--white);border-radius:10px;cursor:pointer;backdrop-filter:blur(6px)}
+.btn{min-height:44px;padding:0 1rem;border:1px solid var(--line);background:rgba(10,27,46,.85);color:var(--white);border-radius:10px;cursor:pointer}
 .btn:hover,.btn:focus-visible{border-color:var(--sand);outline:none}
 .btn.on{background:var(--sand);color:var(--bg);border-color:var(--sand)}
 
@@ -33,14 +33,16 @@ button{font:inherit;color:inherit}
 .clock{font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1}
 .badge{border:1px solid var(--sand);color:var(--sand);border-radius:99px;padding:.15rem .7rem;font-size:.75rem}
 .live{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mute)}
-.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(169,216,184,.6)}70%{box-shadow:0 0 0 .6rem rgba(169,216,184,0)}100%{box-shadow:0 0 0 0 rgba(169,216,184,0)}}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);position:relative}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
 
 .stagewrap{position:relative;width:min(100vw,calc(100svh * 1.7917));aspect-ratio:1376/768}
 .stage{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.65,0,.25,1);will-change:transform}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-.par{position:absolute;inset:0;transition:transform .6s ease-out}
-.glow{position:absolute;left:30%;top:-10%;width:40%;height:95%;background:radial-gradient(ellipse at 50% 0,rgba(180,205,235,.16),transparent 70%);animation:breathe 6s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.par{position:absolute;inset:0;will-change:transform}
+.lite canvas#dust{display:none}.lite .glow{animation:none;opacity:.8}
+.glow{position:absolute;left:30%;top:-10%;width:40%;height:95%;background:radial-gradient(ellipse at 50% 0,rgba(180,205,235,.16),transparent 70%);animation:breathe 6s ease-in-out infinite;pointer-events:none;will-change:opacity}
 @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 canvas#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vignette{position:absolute;inset:-2px;pointer-events:none;background:radial-gradient(ellipse at var(--vx,50%) var(--vy,50%),transparent 18%,rgba(1,12,26,.9) 62%);opacity:0;transition:opacity 1s}
@@ -60,14 +62,14 @@ canvas#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .card.show{opacity:1;transform:none}
 .card .ln{height:1px;width:0;background:var(--sand);transition:width .45s .05s}
 .card.show .ln{width:clamp(30px,5vw,80px)}
-.card .bx{background:rgba(10,27,46,.88);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;min-width:12rem;backdrop-filter:blur(8px)}
+.card .bx{background:rgba(10,27,46,.95);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;min-width:12rem}
 .card .bx small{display:block;color:var(--sand);font-size:.72rem;letter-spacing:.08em}
 .card .bx b{display:block;font-weight:500;font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card .bx span{color:var(--mute);font-size:.8rem}
 .card.left{flex-direction:row-reverse}
 
 .legendbar{position:absolute;left:0;right:0;bottom:1.2rem;z-index:6;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:0 1rem}
-.legendbar button{min-height:40px;padding:0 .9rem;border-radius:99px;border:1px solid var(--line);background:rgba(10,27,46,.6);cursor:pointer;font-size:.85rem;backdrop-filter:blur(6px)}
+.legendbar button{min-height:40px;padding:0 .9rem;border-radius:99px;border:1px solid var(--line);background:rgba(10,27,46,.85);cursor:pointer;font-size:.85rem}
 .legendbar button:hover,.legendbar button:focus-visible,.legendbar button.act{border-color:var(--sand);color:var(--sand);outline:none}
 #back{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;opacity:0;pointer-events:none;transition:opacity .4s}
 #back.show{opacity:1;pointer-events:auto}
@@ -75,7 +77,7 @@ canvas#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .zoomed .hint,.zoomed .legendbar{opacity:0;pointer-events:none}
 
 /* sections */
-main{padding:0 1.6rem 3rem;display:grid;gap:1.2rem}
+main{padding:0 1.6rem 6rem;display:grid;gap:1.2rem}
 .sec{scroll-margin-top:1rem;display:grid;gap:1rem;grid-template-columns:repeat(12,minmax(0,1fr));padding-top:2.4rem}
 .sechead{grid-column:1/-1;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem}
 .sechead h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.1rem;color:var(--sand)}
@@ -238,7 +240,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 </main>
 
-<script id="fallback" type="application/json">{"demo": false, "project": {"name": "Maison Cavalier", "nameNote": "working name", "subtitle": "Horse photoshoot experience · Siem Reap", "launchDate": "", "capital": 8000, "breakEven": 1700, "monthlyGoal": 5000, "refreshSeconds": 60, "heroImage": "horse.jpg"}, "horses": [{"name": "Horse 1", "status": "available", "note": "Existing horse · vet check booked", "hoursToday": 1.5, "maxHours": 3, "restDay": "Monday", "nextVet": "2026-12-15", "video": ""}, {"name": "Horse 2", "status": "planned", "note": "Buy when 40+ shoots/month", "hoursToday": 0, "maxHours": 3, "restDay": "Tuesday", "nextVet": "", "video": ""}], "car": {"name": "Mercedes W140", "status": "available", "note": "Static prop only · detailing monthly"}, "packages": [{"name": "Photo Pass", "local": 6, "tourist": 8}, {"name": "Mini", "local": 25, "tourist": 35}, {"name": "Signature", "local": 45, "tourist": 65}, {"name": "Black Luxury", "local": 60, "tourist": 85}, {"name": "Car-only", "local": 30, "tourist": 45}, {"name": "Couple", "local": 80, "tourist": 110}, {"name": "Pre-wedding", "local": 170, "tourist": 200}], "budget": [{"item": "Outfits and equestrian collection", "planned": 800, "spent": 0}, {"item": "Horse care setup (vet, tack, shade, fencing)", "planned": 650, "spent": 0}, {"item": "Photo sets and landscaping", "planned": 800, "spent": 0}, {"item": "Changing room and guest area", "planned": 400, "spent": 0}, {"item": "Test shoots and content", "planned": 250, "spent": 0}, {"item": "Registration and landowner agreement", "planned": 300, "spent": 0}, {"item": "Branding, logo, launch ads", "planned": 450, "spent": 0}, {"item": "Safety (first aid, extinguisher)", "planned": 50, "spent": 0}], "tasks": [{"title": "Buy horse 1", "group": "purchases", "owner": "Fidel", "status": "done"}, {"title": "Buy horse 2", "group": "purchases", "owner": "Ula", "status": "todo"}, {"title": "Order outfits", "group": "purchases", "owner": "Hannah", "status": "todo"}, {"title": "Shoot first promo videos and photos", "group": "launch", "owner": "", "status": "todo"}, {"title": "Find a name for the project", "group": "launch", "owner": "", "status": "todo"}, {"title": "Make a logo", "group": "launch", "owner": "", "status": "todo"}, {"title": "Make the website", "group": "launch", "owner": "", "status": "todo"}], "monthly": [], "bookings": [], "marketing": {"followers": [{"channel": "TikTok", "count": 0}, {"channel": "Facebook", "count": 0}, {"channel": "Instagram", "count": 0}, {"channel": "Telegram", "count": 0}], "topVideo": {"title": "", "views": 0}, "sources": [{"source": "TikTok", "bookings": 0}, {"source": "Facebook", "bookings": 0}, {"source": "Friends and referrals", "bookings": 0}, {"source": "Hotels", "bookings": 0}, {"source": "Tuk-tuk drivers", "bookings": 0}]}, "sections": ["purchases", "investments", "tasks"], "investments": [{"item": "Horse 1", "amount": 1980, "paidBy": "Fidel", "date": ""}]}</script>
+<script id="fallback" type="application/json">{"demo": false, "project": {"name": "Maison Cavalier", "nameNote": "working name", "subtitle": "Horse photoshoot experience · Siem Reap", "launchDate": "", "capital": 8000, "breakEven": 1700, "monthlyGoal": 5000, "refreshSeconds": 60, "heroImage": "horse.jpg"}, "horses": [{"name": "Horse 1", "status": "available", "note": "Bought 6 Dec 2026", "hoursToday": 1.5, "maxHours": 3, "restDay": "Monday", "nextVet": "2026-12-15", "video": ""}, {"name": "Horse 2", "status": "planned", "note": "Buy when 40+ shoots/month", "hoursToday": 0, "maxHours": 3, "restDay": "Tuesday", "nextVet": "", "video": ""}], "car": {"name": "Mercedes W140", "status": "available", "note": "Static prop only · detailing monthly"}, "packages": [{"name": "Photo Pass", "local": 6, "tourist": 8}, {"name": "Mini", "local": 25, "tourist": 35}, {"name": "Signature", "local": 45, "tourist": 65}, {"name": "Black Luxury", "local": 60, "tourist": 85}, {"name": "Car-only", "local": 30, "tourist": 45}, {"name": "Couple", "local": 80, "tourist": 110}, {"name": "Pre-wedding", "local": 170, "tourist": 200}], "budget": [{"item": "Outfits and equestrian collection", "planned": 800, "spent": 0}, {"item": "Horse care setup (vet, tack, shade, fencing)", "planned": 650, "spent": 0}, {"item": "Photo sets and landscaping", "planned": 800, "spent": 0}, {"item": "Changing room and guest area", "planned": 400, "spent": 0}, {"item": "Test shoots and content", "planned": 250, "spent": 0}, {"item": "Registration and landowner agreement", "planned": 300, "spent": 0}, {"item": "Branding, logo, launch ads", "planned": 450, "spent": 0}, {"item": "Safety (first aid, extinguisher)", "planned": 50, "spent": 0}], "tasks": [{"title": "First horse", "group": "purchases", "owner": "Ula", "status": "done"}, {"title": "Second horse", "group": "purchases", "owner": "Ula", "status": "todo"}, {"title": "Order outfits", "group": "purchases", "owner": "Hannah", "status": "todo"}, {"title": "Shoot first promo videos and photos", "group": "launch", "owner": "Ula & Hannah", "status": "todo"}, {"title": "Find a name for the project", "group": "launch", "owner": "Ula & Hannah", "status": "todo"}, {"title": "Make a logo", "group": "launch", "owner": "Ula & Hannah", "status": "todo"}, {"title": "Make the website", "group": "launch", "owner": "Ula & Hannah", "status": "todo"}], "monthly": [], "bookings": [], "marketing": {"followers": [{"channel": "TikTok", "count": 0}, {"channel": "Facebook", "count": 0}, {"channel": "Instagram", "count": 0}, {"channel": "Telegram", "count": 0}], "topVideo": {"title": "", "views": 0}, "sources": [{"source": "TikTok", "bookings": 0}, {"source": "Facebook", "bookings": 0}, {"source": "Friends and referrals", "bookings": 0}, {"source": "Hotels", "bookings": 0}, {"source": "Tuk-tuk drivers", "bookings": 0}]}, "sections": ["purchases", "investments", "tasks"], "investments": [{"item": "First horse", "amount": 1980, "paidBy": "Ula", "date": "6 Dec 2026"}]}</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -398,17 +400,22 @@ function toTop(){window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{stopTour();toTop()});
 $('back').onclick=()=>{stopTour();toTop()};
 addEventListener('scroll',()=>{$('back').classList.toggle('show',scrollY>innerHeight*.6)},{passive:true});
-wrap.addEventListener('mousemove',e=>{if(document.body.classList.contains('zoomed'))return;const r=wrap.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;$('par').style.transform=`translate(${dx*-10}px,${dy*-6}px)`});
-wrap.addEventListener('mouseleave',()=>$('par').style.transform='');
+let tx=0,ty=0,cxp=0,cyp=0,parRun=false;const parEl=$('par');
+function parLoop(){cxp+=(tx-cxp)*.08;cyp+=(ty-cyp)*.08;parEl.style.transform=`translate3d(${cxp.toFixed(2)}px,${cyp.toFixed(2)}px,0)`;if(Math.abs(tx-cxp)>.05||Math.abs(ty-cyp)>.05)requestAnimationFrame(parLoop);else parRun=false}
+wrap.addEventListener('pointermove',e=>{if(document.body.classList.contains('lite')||document.body.classList.contains('zoomed'))return;const r=wrap.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-10;ty=((e.clientY-r.top)/r.height-.5)*-6;if(!parRun){parRun=true;requestAnimationFrame(parLoop)}},{passive:true});
+wrap.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!parRun){parRun=true;requestAnimationFrame(parLoop)}});
 
 /* dust */
 const cv=$('dust'),cx=cv.getContext('2d');let parts=[];
-function sizeDust(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  parts=Array.from({length:Math.round(r.width/14)},()=>({x:r.width*(.3+Math.random()*.4),y:Math.random()*r.height*.9,r:Math.random()*1.4+.3,vy:-(Math.random()*.15+.03),vx:(Math.random()-.5)*.12,a:Math.random()*.5+.15}))}
+function sizeDust(){const r=cv.getBoundingClientRect(),dpr=1;cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  parts=Array.from({length:Math.min(70,Math.round(r.width/26))},()=>({x:r.width*(.3+Math.random()*.4),y:Math.random()*r.height*.9,r:Math.random()*1.4+.3,vy:-(Math.random()*.15+.03),vx:(Math.random()-.5)*.12,a:Math.random()*.5+.15}))}
 const roD=new ResizeObserver(sizeDust);roD.observe(cv);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function dust(){const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(p.y<0){p.y=H*.85;p.x=W*(.3+Math.random()*.4)}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(251,224,182,${p.a})`;cx.fill()}if(!reduce)requestAnimationFrame(dust)}
+let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis&&!reduce)requestAnimationFrame(dust)}).observe(document.querySelector('.hero'));
+let dustOn=false;function dust(){if(!heroVis||document.hidden||document.body.classList.contains('lite')){dustOn=false;return}if(dustOn&&!dust._tick){}const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(p.y<0){p.y=H*.85;p.x=W*(.3+Math.random()*.4)}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(251,224,182,${p.a})`;cx.fill()}if(!reduce)requestAnimationFrame(dust)}
 requestAnimationFrame(dust);
+/* auto lite mode on slow screens */
+(()=>{let n=0,t0=performance.now();const f=t=>{n++;if(t-t0<2500)requestAnimationFrame(f);else{const fps=n/((t-t0)/1000);if(fps<45)document.body.classList.add('lite')}};setTimeout(()=>requestAnimationFrame(f),1500)})();
 
 /* reveal and counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);animateIn(e.target)}}),{threshold:.12});

@@ -15,7 +15,7 @@
     {
       "name": "Horse 1",
       "status": "available",
-      "note": "Existing horse · vet check booked",
+      "note": "Bought 6 Dec 2026",
       "hoursToday": 1.5,
       "maxHours": 3,
       "restDay": "Monday",
@@ -119,13 +119,13 @@
   ],
   "tasks": [
     {
-      "title": "Buy horse 1",
+      "title": "First horse",
       "group": "purchases",
-      "owner": "Fidel",
+      "owner": "Ula",
       "status": "done"
     },
     {
-      "title": "Buy horse 2",
+      "title": "Second horse",
       "group": "purchases",
       "owner": "Ula",
       "status": "todo"
@@ -139,25 +139,25 @@
     {
       "title": "Shoot first promo videos and photos",
       "group": "launch",
-      "owner": "",
+      "owner": "Ula & Hannah",
       "status": "todo"
     },
     {
       "title": "Find a name for the project",
       "group": "launch",
-      "owner": "",
+      "owner": "Ula & Hannah",
       "status": "todo"
     },
     {
       "title": "Make a logo",
       "group": "launch",
-      "owner": "",
+      "owner": "Ula & Hannah",
       "status": "todo"
     },
     {
       "title": "Make the website",
       "group": "launch",
-      "owner": "",
+      "owner": "Ula & Hannah",
       "status": "todo"
     }
   ],
@@ -216,10 +216,10 @@
   ],
   "investments": [
     {
-      "item": "Horse 1",
+      "item": "First horse",
       "amount": 1980,
-      "paidBy": "Fidel",
-      "date": ""
+      "paidBy": "Ula",
+      "date": "6 Dec 2026"
     }
   ]
 }
