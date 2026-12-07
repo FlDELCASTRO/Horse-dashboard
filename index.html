@@ -188,7 +188,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <section class="sec" id="investments">
     <div class="sechead"><h2>Investments</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
-    <div class="panel kpi c4 rv"><div class="l">Invested so far</div><div class="v" id="k-inv">$0</div><div class="meter" id="m-inv"><i></i></div><div class="sub" id="k-inv-s"></div></div>
+    <div class="panel kpi c4 rv"><div class="l">Invested so far</div><div class="v" id="k-inv">$0</div><div class="sub" id="k-inv-s"></div></div>
     <div class="panel c8 rv"><h3>WHERE THE MONEY WENT</h3><table><thead><tr><th>Item</th><th>Paid by</th><th>Date</th><th class="n">Amount</th></tr></thead><tbody id="invlist"></tbody></table><div class="sub">New spending gets added here as it happens.</div></div>
   </section>
 
@@ -365,7 +365,7 @@ function render(){
   const trow=t=>`<div class="task ${esc(t.status)}"><span class="box" aria-hidden="true"></span><span class="tt">${esc(t.title)}</span><span class="ph">${t.owner?esc(t.owner):'Owner not set'}</span></div>`;
   count($('k-pdone'),S.pDone,n=>`${Math.round(n)} of ${S.pAll}`);setMeter($('m-p'),S.pAll?S.pDone/S.pAll:0);$('k-p-s').textContent=S.pNext;
   $('plist').innerHTML=S.pt.map(trow).join('')||'<div class="empty">No purchases yet.</div>';
-  count($('k-inv'),S.invested,money);setMeter($('m-inv'),S.invested/p.capital);$('k-inv-s').textContent=`of ${money(p.capital)} starting capital · ${money(p.capital-S.invested)} left`;
+  count($('k-inv'),S.invested,money);$('k-inv-s').textContent=`${S.inv.length} payment${S.inv.length===1?'':'s'} so far`;
   $('invlist').innerHTML=S.inv.map(x=>`<tr><td>${esc(x.item)}</td><td>${esc(x.paidBy||'')}</td><td>${esc(x.date||'–')}</td><td class="n">${money(+x.amount||0)}</td></tr>`).join('')+`<tr><td><b style="font-weight:500">Total</b></td><td></td><td></td><td class="n"><b style="font-weight:500">${money(S.invested)}</b></td></tr>`;
   setMeter($('m-tasks'),S.lAll?S.lDone/S.lAll:0);$('tasks-s').textContent=`${S.lDone} of ${S.lAll} done`;
   $('tasklist').innerHTML=S.lt.map(trow).join('');
