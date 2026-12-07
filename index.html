@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm control room for a small luxury horse business.
+   IDEA: a stable office board seen from across the room.
+   PICTURE: stable cards with horse video or workload rings, revenue trend, live schedule.
+   COLOUR and TYPE: brand navy #0A1B2E, sand #FBE0B6, white; Cormorant for names, Jost for numbers.
+   LAYOUT: header, KPI row, three columns that collapse on small screens. */
+:root{--bg:#0A1B2E;--panel:#0F2540;--panel2:#13304f;--sand:#FBE0B6;--white:#fff;--mute:rgba(255,255,255,.66);--line:rgba(251,224,182,.18);--warn:#F2A48B;--ok:#A9D8B8}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(14px,0.62vw + 6px,20px)}
+body{margin:0;background:var(--bg);color:var(--white);font:1rem/1.5 'Jost',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+main{padding:1.4rem 1.6rem 2rem;display:grid;gap:1rem;grid-template-columns:repeat(12,minmax(0,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.panel h2{font-size:.82rem;color:var(--sand);letter-spacing:.06em}
+.sub{color:var(--mute);font-size:.85rem}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.brand h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.6rem;line-height:1;color:var(--sand)}
+.brand h1 small{font-family:'Jost';font-style:normal;font-size:.8rem;color:var(--mute);margin-left:.6rem;vertical-align:middle}
+.meta{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.clock{font-size:2rem;font-variant-numeric:tabular-nums;line-height:1}
+.badge{border:1px solid var(--sand);color:var(--sand);border-radius:99px;padding:.15rem .7rem;font-size:.75rem}
+.live{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mute)}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(169,216,184,.6)}70%{box-shadow:0 0 0 .6rem rgba(169,216,184,0)}100%{box-shadow:0 0 0 0 rgba(169,216,184,0)}}
+button,select,input{font:inherit}
+.btn{min-height:44px;padding:0 1rem;border:1px solid var(--line);background:transparent;color:var(--white);border-radius:10px;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--sand);outline:none}
+.btn.on{background:var(--sand);color:var(--bg);border-color:var(--sand)}
+
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.kpi .v{font-size:2.3rem;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .l{color:var(--mute);font-size:.85rem}
+.meter{height:.45rem;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--sand);border-radius:99px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.meter b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--white);opacity:.7}
+
+.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.stable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.horse{background:var(--panel2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.horse .media{aspect-ratio:16/10;position:relative;background:#0b1e33;display:grid;place-items:center}
+.horse video{width:100%;height:100%;object-fit:cover}
+.ring{width:7rem;height:7rem}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:var(--sand);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--white);font-size:18px;font-family:'Jost',sans-serif}
+.horse .tip{position:absolute;left:.6rem;bottom:.5rem;font-size:.7rem;color:var(--mute)}
+.horse .info{padding:.7rem .9rem;display:grid;gap:.15rem}
+.horse h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--sand)}
+.st{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem}
+.st::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c,var(--ok))}
+.car{background:var(--panel2);border-radius:12px;padding:.7rem .9rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+
+.fig{position:relative;min-height:15rem;flex:1}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:.9rem;height:.2rem;margin-right:.35rem;vertical-align:middle;background:var(--k)}
+
+.list{display:grid;gap:.45rem;max-height:22rem;overflow:auto}
+.row{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.45rem .6rem;border-radius:10px;background:var(--panel2);animation:in .6s both}
+.row .t{font-variant-numeric:tabular-nums;color:var(--sand);white-space:nowrap}
+.row .p{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row small{display:block;color:var(--mute)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
+.calc label{display:grid;gap:.1rem;font-size:.8rem;color:var(--mute)}
+.calc label span{display:flex;justify-content:space-between}
+.calc label b{color:var(--white);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#FBE0B6;height:28px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap}
+.stack{display:flex;height:2.2rem;border-radius:8px;overflow:hidden}
+.stack div{display:grid;place-items:center;font-size:.72rem;color:var(--bg);transition:flex-basis .8s;white-space:nowrap;overflow:hidden}
+.result{display:flex;gap:1.5rem;flex-wrap:wrap}
+.result div{display:grid}
+.result b{font-size:1.6rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;font-size:.9rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.task .box{width:1.1rem;height:1.1rem;border-radius:5px;border:1.5px solid var(--sand)}
+.task.done .box{background:var(--sand)}
+.task.doing .box{background:linear-gradient(90deg,var(--sand) 50%,transparent 50%)}
+.task.done .tt{color:var(--mute);text-decoration:line-through}
+.task .ph{font-size:.75rem;color:var(--mute);white-space:nowrap}
+.bud{display:grid;gap:.5rem;font-size:.85rem}
+.bud .h{display:flex;justify-content:space-between;gap:.5rem}
+.bud .h b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;font-weight:400}
+th{color:var(--mute);font-size:.75rem}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-size:.9rem;padding:1rem 0}
+
+@media(max-width:1200px){.c5,.c4,.c3{grid-column:span 6}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){main{padding:1rem}.c5,.c4,.c3{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.stable{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <h1 id="pname">Maison Cavalier<small></small></h1>
+      <div class="sub" id="psub">Horse photoshoot experience · Siem Reap</div>
+    </div>
+    <div class="meta">
+      <span class="badge" id="demo" hidden>Demo data</span>
+      <div><div class="sub">Launch</div><div id="countdown">–</div></div>
+      <div class="live"><span class="dot"></span><span id="updated">Loading</span></div>
+      <div class="clock" id="clock">--:--</div>
+      <button class="btn" id="fs" type="button">Full screen</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key numbers">
+    <div class="panel kpi"><div class="l">Revenue this month</div><div class="v" id="k-rev">$0</div><div class="meter" id="m-rev"><i></i><b></b></div><div class="sub" id="k-rev-s"></div></div>
+    <div class="panel kpi"><div class="l">Est. profit this month</div><div class="v" id="k-prof">$0</div><div class="sub">After photographer, commissions, fixed costs</div></div>
+    <div class="panel kpi"><div class="l">Shoots this month</div><div class="v" id="k-shoots">0</div><div class="sub" id="k-avg"></div></div>
+    <div class="panel kpi"><div class="l">Booked, next 7 days</div><div class="v" id="k-next">0</div><div class="sub" id="k-next-s"></div></div>
+    <div class="panel kpi"><div class="l">Cash reserve</div><div class="v" id="k-cash">$0</div><div class="meter" id="m-cash"><i></i></div><div class="sub" id="k-cash-s"></div></div>
+  </section>
+
+  <section class="panel c5" aria-label="Stable">
+    <h2>STABLE</h2>
+    <div class="stable" id="horses"></div>
+    <div class="car" id="car"></div>
+  </section>
+
+  <section class="panel c4" aria-label="Revenue trend">
+    <h2>REVENUE BY MONTH</h2>
+    <div class="legend"><span style="--k:var(--sand)">Revenue</span><span style="--k:var(--white)">Break-even</span><span style="--k:var(--warn)">Goal</span></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Monthly revenue bars with break-even and goal lines"></svg></div>
+  </section>
+
+  <section class="panel c3" aria-label="Upcoming sessions">
+    <h2>UPCOMING SESSIONS</h2>
+    <div class="list" id="upcoming"></div>
+  </section>
+
+  <section class="panel c5" aria-label="Revenue model">
+    <h2>REVENUE MODEL</h2>
+    <div class="presets" id="presets"></div>
+    <div class="calc" id="calc"></div>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <div class="result" id="result"></div>
+  </section>
+
+  <section class="panel c4" aria-label="Launch plan">
+    <h2>LAUNCH PLAN (MVP)</h2>
+    <div class="meter" id="m-tasks"><i></i></div>
+    <div class="sub" id="tasks-s"></div>
+    <div id="tasks"></div>
+  </section>
+
+  <section class="panel c3" aria-label="Budget and prices">
+    <h2>LAUNCH BUDGET</h2>
+    <div class="bud" id="budget"></div>
+    <h2 style="margin-top:.6rem">PRICES</h2>
+    <table><thead><tr><th>Package</th><th class="n">Local</th><th class="n">Tourist</th></tr></thead><tbody id="prices"></tbody></table>
+  </section>
+</main>
+
+<script id="fallback" type="application/json">{
+  "demo": true,
+  "project": {
+    "name": "Maison Cavalier",
+    "nameNote": "working name",
+    "subtitle": "Horse photoshoot experience · Siem Reap",
+    "launchDate": "2027-01-16",
+    "capital": 8000,
+    "breakEven": 1700,
+    "monthlyGoal": 5000,
+    "refreshSeconds": 60
+  },
+  "horses": [
+    { "name": "Horse 1", "status": "available", "note": "Existing horse · vet check booked", "hoursToday": 1.5, "maxHours": 3, "restDay": "Monday", "nextVet": "2026-12-15", "video": "" },
+    { "name": "Horse 2", "status": "planned", "note": "Buy when 40+ shoots/month", "hoursToday": 0, "maxHours": 3, "restDay": "Tuesday", "nextVet": "", "video": "" }
+  ],
+  "car": { "name": "Mercedes W140", "status": "available", "note": "Static prop only · detailing monthly" },
+  "packages": [
+    { "name": "Photo Pass", "local": 6, "tourist": 8 },
+    { "name": "Mini", "local": 25, "tourist": 35 },
+    { "name": "Signature", "local": 45, "tourist": 65 },
+    { "name": "Black Luxury", "local": 60, "tourist": 85 },
+    { "name": "Car-only", "local": 30, "tourist": 45 },
+    { "name": "Couple", "local": 80, "tourist": 110 },
+    { "name": "Pre-wedding", "local": 170, "tourist": 200 }
+  ],
+  "budget": [
+    { "item": "Outfits and equestrian collection", "planned": 800, "spent": 0 },
+    { "item": "Horse care setup (vet, tack, shade, fencing)", "planned": 650, "spent": 0 },
+    { "item": "Photo sets and landscaping", "planned": 800, "spent": 0 },
+    { "item": "Changing room and guest area", "planned": 400, "spent": 0 },
+    { "item": "Test shoots and content", "planned": 250, "spent": 0 },
+    { "item": "Registration and landowner agreement", "planned": 300, "spent": 0 },
+    { "item": "Branding, logo, launch ads", "planned": 450, "spent": 0 },
+    { "item": "Safety (first aid, extinguisher)", "planned": 50, "spent": 0 }
+  ],
+  "tasks": [
+    { "title": "Choose final name", "phase": "Week 1", "owner": "Owner", "status": "doing" },
+    { "title": "Landowner agreement signed", "phase": "Week 1", "owner": "Owner", "status": "todo" },
+    { "title": "Vet check on Horse 1", "phase": "Week 1", "owner": "Caretaker", "status": "todo" },
+    { "title": "Order outfits and riding boots", "phase": "Week 1", "owner": "Owner", "status": "todo" },
+    { "title": "Logo from designer", "phase": "Week 2", "owner": "Designer", "status": "todo" },
+    { "title": "Build 3 photo sets and changing room", "phase": "Week 2", "owner": "Owner", "status": "todo" },
+    { "title": "Social accounts and Google Maps pin", "phase": "Week 2", "owner": "Owner", "status": "todo" },
+    { "title": "Photographer test shoots (3 candidates)", "phase": "Week 3", "owner": "Owner", "status": "todo" },
+    { "title": "First 10 videos posted", "phase": "Week 3", "owner": "Photographer", "status": "todo" },
+    { "title": "Open bookings and creator invites", "phase": "Week 4", "owner": "Owner", "status": "todo" },
+    { "title": "Gate 1: 40+ shoots/month, buy Horse 2", "phase": "Month 2", "owner": "Owner", "status": "todo" },
+    { "title": "Gate 2: $800+ profit for 3 months", "phase": "Month 6", "owner": "Owner", "status": "todo" }
+  ],
+  "monthly": [],
+  "bookings": []
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let D=null,lastLoad=null;
+
+function demoData(d){
+  let seed=20261207;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const pk=[['Signature',45,.3],['Mini',25,.2],['Black Luxury',60,.15],['Car-only',30,.12],['Couple',80,.13],['Pre-wedding',170,.1]];
+  const names=['Sreypov','Dara','Linh','Sokha','Emma','Visal','Chenda','Lucas','Mey','Rathana','Bopha','Anna'];
+  const pick=()=>{let r=rnd(),a=0;for(const p of pk){a+=p[2];if(r<=a)return p}return pk[0]};
+  const today=new Date();today.setHours(0,0,0,0);const out=[];
+  for(let o=-30;o<=7;o++){const day=new Date(today);day.setDate(day.getDate()+o);const wk=[0,5,6].includes(day.getDay());
+    const n=Math.floor(rnd()*(wk?5:2.6))+(wk?2:0);
+    for(let i=0;i<n;i++){const p=pick();const am=rnd()<.45;const h=am?6+Math.floor(rnd()*3):15+Math.floor(rnd()*3);
+      out.push({date:ymd(day),time:`${pad(h)}:${rnd()<.5?'00':'30'}`,package:p[0],price:p[1],customer:names[Math.floor(rnd()*names.length)],horse:p[0]==='Car-only'?'W140':'Horse 1',status:o<0?'completed':'confirmed'})}}
+  d.bookings=out;
+  const m=[];for(let i=5;i>=1;i--){const x=new Date(today.getFullYear(),today.getMonth()-i,1);m.push({month:`${x.getFullYear()}-${pad(x.getMonth()+1)}`,revenue:[900,1500,2100,2700,3300][5-i]})}
+  d.monthly=m;
+  d.budget.forEach((b,i)=>b.spent=Math.round(b.planned*[.9,.7,1,.8,1,.6,.5,1][i%8]));
+  d.tasks.forEach((t,i)=>t.status=i<5?'done':i<8?'doing':t.status);
+  d.horses[0].hoursToday=1.5;return d;
+}
+
+async function load(){
+  let d;
+  try{const r=await fetch('data.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;d=await r.json()}
+  catch(e){d=JSON.parse($('fallback').textContent)}
+  if(d.demo)d=demoData(d);
+  D=d;lastLoad=Date.now();render();
+}
+
+function monthStats(){
+  const now=new Date(),key=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+  const bs=(D.bookings||[]).filter(b=>b.date.startsWith(key)&&b.status!=='cancelled');
+  const done=bs.filter(b=>b.status==='completed');
+  const rev=done.reduce((a,b)=>a+(+b.price||0),0);
+  return{key,rev,shoots:done.length,avg:done.length?rev/done.length:0};
+}
+const P=()=>Object.assign({photographerPct:30,commissionPct:5,fixedMonthly:1050},D.project);
+
+function render(){
+  const p=P();
+  $('pname').innerHTML=esc(p.name)+(p.nameNote?`<small>${esc(p.nameNote)}</small>`:'');
+  $('psub').textContent=p.subtitle||'';
+  $('demo').hidden=!D.demo;
+  const ms=monthStats();
+  const profit=ms.rev*(1-(p.photographerPct+p.commissionPct)/100)-p.fixedMonthly*(new Date().getDate()/30);
+  count($('k-rev'),ms.rev,money);
+  setMeter($('m-rev'),ms.rev/p.monthlyGoal,p.breakEven/p.monthlyGoal);
+  $('k-rev-s').textContent=`Goal ${money(p.monthlyGoal)} · break-even ${money(p.breakEven)}`;
+  count($('k-prof'),profit,money);
+  count($('k-shoots'),ms.shoots,n=>Math.round(n));
+  $('k-avg').textContent=ms.shoots?`Average ticket ${money(ms.avg)}`:'No completed shoots yet';
+  const today=new Date();today.setHours(0,0,0,0);const wk=new Date(today);wk.setDate(wk.getDate()+7);
+  const up=(D.bookings||[]).filter(b=>b.status!=='cancelled'&&b.status!=='completed'&&parse(b.date)>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const next7=up.filter(b=>parse(b.date)<wk);
+  count($('k-next'),next7.length,n=>Math.round(n));
+  $('k-next-s').textContent=next7.length?`${money(next7.reduce((a,b)=>a+(+b.price||0),0))} booked`:'Nothing booked yet';
+  const spent=D.budget.reduce((a,b)=>a+(+b.spent||0),0),cash=p.capital-spent;
+  count($('k-cash'),cash,money);setMeter($('m-cash'),cash/p.capital);
+  $('k-cash-s').textContent=`${money(spent)} spent of ${money(p.capital)}`;
+  const ld=parse(p.launchDate),dd=Math.round((ld-today)/864e5);
+  $('countdown').textContent=dd>0?`in ${dd} days`:dd===0?'Today':`Open ${-dd} days`;
+
+  $('horses').innerHTML=D.horses.map(h=>{
+    const pct=Math.min(1,(+h.hoursToday||0)/(+h.maxHours||3)),C=2*Math.PI*44;
+    const media=h.video?`<video src="${esc(h.video)}" autoplay muted loop playsinline></video>`:
+      `<svg class="ring" viewBox="0 0 110 110" aria-label="${esc(h.hoursToday)} of ${esc(h.maxHours)} hours worked today"><circle class="bgc" cx="55" cy="55" r="44"/><circle class="fg" cx="55" cy="55" r="44" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-pct)}"/><text x="55" y="53" text-anchor="middle">${esc(h.hoursToday||0)}h</text><text x="55" y="72" text-anchor="middle" style="font-size:11px;fill:rgba(255,255,255,.6)">of ${esc(h.maxHours||3)}h today</text></svg><span class="tip">Add a horse video in data.json</span>`;
+    const col=h.status==='available'?'var(--ok)':h.status==='resting'?'var(--sand)':h.status==='planned'?'rgba(255,255,255,.35)':'var(--warn)';
+    return `<article class="horse"><div class="media">${media}</div><div class="info"><h3>${esc(h.name)}</h3><span class="st" style="--c:${col}">${esc(h.status)}</span><span class="sub">${esc(h.note||'')}</span><span class="sub">Rest day ${esc(h.restDay||'–')}${h.nextVet?' · vet '+esc(h.nextVet):''}</span></div></article>`}).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
+  const c=D.car||{};
+  $('car').innerHTML=`<div><h3 class="serif" style="font-style:italic;font-size:1.3rem;color:var(--sand)">${esc(c.name||'Car')}</h3><span class="sub">${esc(c.note||'')}</span></div><span class="st" style="--c:var(--ok)">${esc(c.status||'')}</span>`;
+
+  const items=up.slice(0,12);
+  $('upcoming').innerHTML=items.length?items.map((b,i)=>{const d=parse(b.date);const lbl=+d===+today?'Today':`${d.getDate()} ${MON[d.getMonth()]}`;
+    return `<div class="row" style="animation-delay:${i*60}ms"><div class="t">${esc(b.time)}<small>${lbl}</small></div><div>${esc(b.package)}<small>${esc(b.customer||'')} · ${esc(b.horse||'')}</small></div><div class="p">${money(+b.price||0)}</div></div>`}).join(''):'<div class="empty">No sessions booked yet. Add bookings in data.json.</div>';
+
+  const hist=[...(D.monthly||[])];
+  if(!hist.find(m=>m.month===ms.key))hist.push({month:ms.key,revenue:ms.rev,current:true});
+  drawChart(hist.slice(-6),p);
+
+  const done=D.tasks.filter(t=>t.status==='done').length;
+  setMeter($('m-tasks'),done/D.tasks.length);
+  $('tasks-s').textContent=`${done} of ${D.tasks.length} done`;
+  $('tasks').innerHTML=D.tasks.map(t=>`<div class="task ${esc(t.status)}"><span class="box" aria-hidden="true"></span><span class="tt">${esc(t.title)}<span class="sub"> · ${esc(t.owner||'')}</span></span><span class="ph">${esc(t.phase||'')}</span></div>`).join('');
+
+  $('budget').innerHTML=D.budget.map(b=>`<div><div class="h"><span>${esc(b.item)}</span><b>${money(+b.spent||0)} / ${money(+b.planned||0)}</b></div><div class="meter"><i data-w="${Math.min(100,(b.spent/b.planned)*100||0)}"></i></div></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#budget .meter i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  $('prices').innerHTML=D.packages.map(k=>`<tr><td>${esc(k.name)}</td><td class="n">${money(k.local)}</td><td class="n">${money(k.tourist)}</td></tr>`).join('');
+  if(!$('calc').dataset.ready)buildCalc();
+}
+
+function setMeter(el,v,mark){const i=el.querySelector('i');requestAnimationFrame(()=>i.style.width=Math.max(0,Math.min(1,v))*100+'%');const b=el.querySelector('b');if(b&&mark!=null)b.style.left=Math.min(1,mark)*100+'%'}
+function count(el,to,fmt){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now(),dur=1200;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+let chartData=null;const svg=$('chart');
+function drawChart(rows,p){chartData={rows,p};paint()}
+function paint(){if(!chartData)return;const{rows,p}=chartData;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=48,R=10,T=12,B=28,max=Math.max(p.monthlyGoal*1.1,...rows.map(r=>r.revenue));
+  const y=v=>T+(H-T-B)*(1-v/max),bw=(W-L-R)/rows.length;
+  let s='';[0,.25,.5,.75,1].forEach(f=>{const v=max*f,yy=y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="11">${W<520?'':money(v)}</text>`});
+  rows.forEach((r,i)=>{const x=L+i*bw+bw*.2,w=bw*.6,h=H-B-y(r.revenue);const[yy,mm]=r.month.split('-');
+    s+=`<rect x="${x}" y="${H-B}" width="${w}" height="0" rx="4" fill="${r.current?'#FBE0B6':'rgba(251,224,182,.55)'}"><animate attributeName="height" to="${h}" dur="1.2s" fill="freeze" begin="${i*0.08}s" calcMode="spline" keySplines=".2 .8 .2 1"/><animate attributeName="y" to="${H-B-h}" dur="1.2s" fill="freeze" begin="${i*0.08}s" calcMode="spline" keySplines=".2 .8 .2 1"/></rect>`;
+    s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="12">${MON[+mm-1]}${r.current?' (now)':''}</text>`;
+    if(W>420)s+=`<text x="${x+w/2}" y="${H-B-h-6}" text-anchor="middle" fill="#fff" font-size="12">${money(r.revenue)}</text>`});
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(p.breakEven)}" y2="${y(p.breakEven)}" stroke="#fff" stroke-dasharray="6 5" opacity=".8"/>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(p.monthlyGoal)}" y2="${y(p.monthlyGoal)}" stroke="#F2A48B" stroke-dasharray="6 5"/>`;
+  svg.innerHTML=s}
+const ro=new ResizeObserver(paint);ro.observe(svg);
+
+const fields=[['shoots','Paid shoots / month',0,200,1,''],['ticket','Average ticket',20,120,1,'$'],['passes','Photo passes / month',0,400,10,''],['passPrice','Photo pass price',3,10,1,'$'],['addon','Add-ons (% of shoots)',0,40,1,'%'],['photog','Photographer share',0,50,1,'%'],['comm','Commissions',0,20,1,'%'],['fixed','Fixed costs / month',500,3000,50,'$']];
+const presets={Conservative:{shoots:25,ticket:35,passes:40,passPrice:6,addon:0,photog:30,comm:5,fixed:900},Moderate:{shoots:50,ticket:42,passes:120,passPrice:6,addon:15,photog:30,comm:8,fixed:1050},Optimistic:{shoots:100,ticket:48,passes:250,passPrice:6,addon:20,photog:30,comm:10,fixed:1500}};
+let M={...presets.Moderate},active='Moderate';
+function buildCalc(){$('calc').dataset.ready=1;
+  $('presets').innerHTML=Object.keys(presets).map(k=>`<button class="btn${k===active?' on':''}" type="button" data-p="${k}">${k}</button>`).join('');
+  $('presets').onclick=e=>{const k=e.target.dataset.p;if(!k)return;active=k;M={...presets[k]};buildCalc()};
+  $('calc').innerHTML=fields.map(([k,l,mn,mx,st,u])=>`<label for="f-${k}"><span>${l}<b id="v-${k}"></b></span><input type="range" id="f-${k}" min="${mn}" max="${mx}" step="${st}" value="${M[k]}" data-k="${k}"></label>`).join('');
+  $('calc').oninput=e=>{const k=e.target.dataset.k;if(!k)return;M[k]=+e.target.value;active='';document.querySelectorAll('#presets .btn').forEach(b=>b.classList.remove('on'));calc()};
+  calc()}
+function calc(){fields.forEach(([k,,,,,u])=>$('v-'+k).textContent=u==='$'?money(M[k]):u==='%'?M[k]+'%':M[k]);
+  const shoot=M.shoots*M.ticket,add=shoot*M.addon/100,pass=M.passes*M.passPrice,rev=shoot+add+pass;
+  const ph=(shoot+add)*M.photog/100,cm=rev*M.comm/100,fx=M.fixed,pr=rev-ph-cm-fx;
+  const margin=1-(M.photog/100)*((shoot+add)/(rev||1))-M.comm/100;
+  const be=margin>0?fx/margin:0;
+  const parts=[['Photographer',ph,'#c9b089'],['Commissions',cm,'#e6cfa6'],['Fixed costs',fx,'#F2A48B'],['Profit',Math.max(0,pr),'#A9D8B8']];
+  const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+  $('stack').innerHTML=parts.map(p=>`<div style="flex-basis:${p[1]/tot*100}%;background:${p[2]}">${p[1]/tot>.12?p[0]:''}</div>`).join('');
+  $('result').innerHTML=`<div><span class="sub">Revenue</span><b>${money(rev)}</b></div><div><span class="sub">Profit</span><b style="color:${pr>=0?'var(--ok)':'var(--warn)'}">${money(pr)}</b></div><div><span class="sub">Break-even revenue</span><b>${money(be)}</b></div>`}
+
+const tickClock=()=>{const n=new Date();$('clock').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}`;if(lastLoad){const s=Math.round((Date.now()-lastLoad)/1000);$('updated').textContent=s<5?'Updated just now':`Updated ${s<60?s+'s':Math.round(s/60)+' min'} ago`}};
+setInterval(tickClock,1000);tickClock();
+$('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{$('fs').textContent='Use F11'})}catch(e){$('fs').textContent='Use F11'}};
+load();
+setInterval(()=>{if(D&&!D.demo)load()},((D&&D.project&&D.project.refreshSeconds)||60)*1000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "demo": true,
+  "project": {
+    "name": "Maison Cavalier",
+    "nameNote": "working name",
+    "subtitle": "Horse photoshoot experience · Siem Reap",
+    "launchDate": "2027-01-16",
+    "capital": 8000,
+    "breakEven": 1700,
+    "monthlyGoal": 5000,
+    "refreshSeconds": 60
+  },
+  "horses": [
+    { "name": "Horse 1", "status": "available", "note": "Existing horse · vet check booked", "hoursToday": 1.5, "maxHours": 3, "restDay": "Monday", "nextVet": "2026-12-15", "video": "" },
+    { "name": "Horse 2", "status": "planned", "note": "Buy when 40+ shoots/month", "hoursToday": 0, "maxHours": 3, "restDay": "Tuesday", "nextVet": "", "video": "" }
+  ],
+  "car": { "name": "Mercedes W140", "status": "available", "note": "Static prop only · detailing monthly" },
+  "packages": [
+    { "name": "Photo Pass", "local": 6, "tourist": 8 },
+    { "name": "Mini", "local": 25, "tourist": 35 },
+    { "name": "Signature", "local": 45, "tourist": 65 },
+    { "name": "Black Luxury", "local": 60, "tourist": 85 },
+    { "name": "Car-only", "local": 30, "tourist": 45 },
+    { "name": "Couple", "local": 80, "tourist": 110 },
+    { "name": "Pre-wedding", "local": 170, "tourist": 200 }
+  ],
+  "budget": [
+    { "item": "Outfits and equestrian collection", "planned": 800, "spent": 0 },
+    { "item": "Horse care setup (vet, tack, shade, fencing)", "planned": 650, "spent": 0 },
+    { "item": "Photo sets and landscaping", "planned": 800, "spent": 0 },
+    { "item": "Changing room and guest area", "planned": 400, "spent": 0 },
+    { "item": "Test shoots and content", "planned": 250, "spent": 0 },
+    { "item": "Registration and landowner agreement", "planned": 300, "spent": 0 },
+    { "item": "Branding, logo, launch ads", "planned": 450, "spent": 0 },
+    { "item": "Safety (first aid, extinguisher)", "planned": 50, "spent": 0 }
+  ],
+  "tasks": [
+    { "title": "Choose final name", "phase": "Week 1", "owner": "Owner", "status": "doing" },
+    { "title": "Landowner agreement signed", "phase": "Week 1", "owner": "Owner", "status": "todo" },
+    { "title": "Vet check on Horse 1", "phase": "Week 1", "owner": "Caretaker", "status": "todo" },
+    { "title": "Order outfits and riding boots", "phase": "Week 1", "owner": "Owner", "status": "todo" },
+    { "title": "Logo from designer", "phase": "Week 2", "owner": "Designer", "status": "todo" },
+    { "title": "Build 3 photo sets and changing room", "phase": "Week 2", "owner": "Owner", "status": "todo" },
+    { "title": "Social accounts and Google Maps pin", "phase": "Week 2", "owner": "Owner", "status": "todo" },
+    { "title": "Photographer test shoots (3 candidates)", "phase": "Week 3", "owner": "Owner", "status": "todo" },
+    { "title": "First 10 videos posted", "phase": "Week 3", "owner": "Photographer", "status": "todo" },
+    { "title": "Open bookings and creator invites", "phase": "Week 4", "owner": "Owner", "status": "todo" },
+    { "title": "Gate 1: 40+ shoots/month, buy Horse 2", "phase": "Month 2", "owner": "Owner", "status": "todo" },
+    { "title": "Gate 2: $800+ profit for 3 months", "phase": "Month 6", "owner": "Owner", "status": "todo" }
+  ],
+  "monthly": [],
+  "bookings": []
+}
