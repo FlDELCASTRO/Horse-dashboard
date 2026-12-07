@@ -1,10 +1,10 @@
 {
-  "demo": true,
+  "demo": false,
   "project": {
     "name": "Maison Cavalier",
     "nameNote": "working name",
     "subtitle": "Horse photoshoot experience · Siem Reap",
-    "launchDate": "2027-01-16",
+    "launchDate": "",
     "capital": 8000,
     "breakEven": 1700,
     "monthlyGoal": 5000,
@@ -119,75 +119,45 @@
   ],
   "tasks": [
     {
-      "title": "Choose final name",
-      "phase": "Week 1",
-      "owner": "Owner",
-      "status": "doing"
+      "title": "Buy horse 1",
+      "group": "purchases",
+      "owner": "Fidel",
+      "status": "done"
     },
     {
-      "title": "Landowner agreement signed",
-      "phase": "Week 1",
-      "owner": "Owner",
+      "title": "Buy horse 2",
+      "group": "purchases",
+      "owner": "Ula",
       "status": "todo"
     },
     {
-      "title": "Vet check on Horse 1",
-      "phase": "Week 1",
-      "owner": "Caretaker",
+      "title": "Order outfits",
+      "group": "purchases",
+      "owner": "Hannah",
       "status": "todo"
     },
     {
-      "title": "Order outfits and riding boots",
-      "phase": "Week 1",
-      "owner": "Owner",
+      "title": "Shoot first promo videos and photos",
+      "group": "launch",
+      "owner": "",
       "status": "todo"
     },
     {
-      "title": "Logo from designer",
-      "phase": "Week 2",
-      "owner": "Designer",
+      "title": "Find a name for the project",
+      "group": "launch",
+      "owner": "",
       "status": "todo"
     },
     {
-      "title": "Build 3 photo sets and changing room",
-      "phase": "Week 2",
-      "owner": "Owner",
+      "title": "Make a logo",
+      "group": "launch",
+      "owner": "",
       "status": "todo"
     },
     {
-      "title": "Social accounts and Google Maps pin",
-      "phase": "Week 2",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Photographer test shoots (3 candidates)",
-      "phase": "Week 3",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "First 10 videos posted",
-      "phase": "Week 3",
-      "owner": "Photographer",
-      "status": "todo"
-    },
-    {
-      "title": "Open bookings and creator invites",
-      "phase": "Week 4",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Gate 1: 40+ shoots/month, buy Horse 2",
-      "phase": "Month 2",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Gate 2: $800+ profit for 3 months",
-      "phase": "Month 6",
-      "owner": "Owner",
+      "title": "Make the website",
+      "group": "launch",
+      "owner": "",
       "status": "todo"
     }
   ],
@@ -238,5 +208,18 @@
         "bookings": 0
       }
     ]
-  }
+  },
+  "sections": [
+    "purchases",
+    "investments",
+    "tasks"
+  ],
+  "investments": [
+    {
+      "item": "Horse 1",
+      "amount": 1980,
+      "paidBy": "Fidel",
+      "date": ""
+    }
+  ]
 }

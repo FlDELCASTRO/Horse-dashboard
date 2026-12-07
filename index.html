@@ -178,8 +178,25 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <button class="btn" id="back" type="button">Back to horse</button>
 
 <main>
+  <section class="sec" id="purchases">
+    <div class="sechead"><h2>Purchases</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="panel kpi c4 rv"><div class="l">Done</div><div class="v" id="k-pdone">0</div><div class="meter" id="m-p"><i></i></div><div class="sub" id="k-p-s"></div></div>
+    <div class="panel c8 rv"><h3>WHAT WE'RE BUYING</h3><div id="plist"></div></div>
+  </section>
+
+  <section class="sec" id="investments">
+    <div class="sechead"><h2>Investments</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="panel kpi c4 rv"><div class="l">Invested so far</div><div class="v" id="k-inv">$0</div><div class="meter" id="m-inv"><i></i></div><div class="sub" id="k-inv-s"></div></div>
+    <div class="panel c8 rv"><h3>WHERE THE MONEY WENT</h3><table><thead><tr><th>Item</th><th>Paid by</th><th>Date</th><th class="n">Amount</th></tr></thead><tbody id="invlist"></tbody></table><div class="sub">New spending gets added here as it happens.</div></div>
+  </section>
+
+  <section class="sec" id="tasks">
+    <div class="sechead"><h2>Launch tasks</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="panel c12 rv"><div class="meter" id="m-tasks"><i></i></div><div class="sub" id="tasks-s"></div><div id="tasklist"></div></div>
+  </section>
+
   <section class="sec" id="revenue">
-    <div class="sechead"><h2>Revenue</h2><span class="part">The heart</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Revenue</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel kpi c3 rv"><div class="l">Revenue this month</div><div class="v" id="k-rev">$0</div><div class="meter" id="m-rev"><i></i><b></b></div><div class="sub" id="k-rev-s"></div></div>
     <div class="panel kpi c3 rv"><div class="l">Est. profit this month</div><div class="v" id="k-prof">$0</div><div class="sub">After photographer, commissions, fixed costs</div></div>
     <div class="panel kpi c3 rv"><div class="l">Average ticket</div><div class="v" id="k-avg">$0</div><div class="sub" id="k-avg-s"></div></div>
@@ -189,7 +206,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 
   <section class="sec" id="bookings">
-    <div class="sechead"><h2>Bookings</h2><span class="part">The shoulder</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Bookings</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel kpi c4 rv"><div class="l">Shoots this month</div><div class="v" id="k-shoots">0</div><div class="sub" id="k-shoots-s"></div></div>
     <div class="panel kpi c4 rv"><div class="l">Booked, next 7 days</div><div class="v" id="k-next">0</div><div class="sub" id="k-next-s"></div></div>
     <div class="panel kpi c4 rv"><div class="l">Today</div><div class="v" id="k-today">0</div><div class="sub" id="k-today-s"></div></div>
@@ -197,276 +214,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 
   <section class="sec" id="operations">
-    <div class="sechead"><h2>Stable and operations</h2><span class="part">The legs</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Stable and operations</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel c12 rv"><h3>HORSES AND CAR</h3><div class="stable" id="horses"></div></div>
   </section>
 
   <section class="sec" id="packages">
-    <div class="sechead"><h2>Packages</h2><span class="part">The saddle</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Packages</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel c6 rv"><h3>PRICES</h3><table><thead><tr><th>Package</th><th class="n">Local</th><th class="n">Tourist</th></tr></thead><tbody id="prices"></tbody></table></div>
     <div class="panel c6 rv"><h3>BEST SELLERS THIS MONTH</h3><div id="mix" style="display:grid;gap:.6rem"></div></div>
   </section>
 
   <section class="sec" id="budget">
-    <div class="sechead"><h2>Budget and cash</h2><span class="part">The belly</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Budget and cash</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel kpi c4 rv"><div class="l">Cash reserve</div><div class="v" id="k-cash">$0</div><div class="meter" id="m-cash"><i></i></div><div class="sub" id="k-cash-s"></div></div>
     <div class="panel c8 rv"><h3>LAUNCH BUDGET</h3><div class="bud" id="bud"></div></div>
   </section>
 
   <section class="sec" id="marketing">
-    <div class="sechead"><h2>Marketing</h2><span class="part">The hindquarters, the engine</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
+    <div class="sechead"><h2>Marketing</h2><button class="up" type="button" data-up>Back to horse ↑</button></div>
     <div class="panel c6 rv"><h3>FOLLOWERS</h3><div id="followers" style="display:grid;gap:.6rem"></div></div>
     <div class="panel c6 rv"><h3>WHERE BOOKINGS COME FROM</h3><div id="sources" style="display:grid;gap:.6rem"></div><div class="sub" id="topvid"></div></div>
   </section>
 
-  <section class="sec" id="plan">
-    <div class="sechead"><h2>Vision and launch plan</h2><span class="part">The head</span><button class="up" type="button" data-up>Back to horse ↑</button></div>
-    <div class="panel c12 rv"><div class="meter" id="m-tasks"><i></i></div><div class="sub" id="tasks-s"></div><div id="tasks"></div></div>
-  </section>
 </main>
 
-<script id="fallback" type="application/json">{
-  "demo": true,
-  "project": {
-    "name": "Maison Cavalier",
-    "nameNote": "working name",
-    "subtitle": "Horse photoshoot experience · Siem Reap",
-    "launchDate": "2027-01-16",
-    "capital": 8000,
-    "breakEven": 1700,
-    "monthlyGoal": 5000,
-    "refreshSeconds": 60,
-    "heroImage": "horse.jpg"
-  },
-  "horses": [
-    {
-      "name": "Horse 1",
-      "status": "available",
-      "note": "Existing horse · vet check booked",
-      "hoursToday": 1.5,
-      "maxHours": 3,
-      "restDay": "Monday",
-      "nextVet": "2026-12-15",
-      "video": ""
-    },
-    {
-      "name": "Horse 2",
-      "status": "planned",
-      "note": "Buy when 40+ shoots/month",
-      "hoursToday": 0,
-      "maxHours": 3,
-      "restDay": "Tuesday",
-      "nextVet": "",
-      "video": ""
-    }
-  ],
-  "car": {
-    "name": "Mercedes W140",
-    "status": "available",
-    "note": "Static prop only · detailing monthly"
-  },
-  "packages": [
-    {
-      "name": "Photo Pass",
-      "local": 6,
-      "tourist": 8
-    },
-    {
-      "name": "Mini",
-      "local": 25,
-      "tourist": 35
-    },
-    {
-      "name": "Signature",
-      "local": 45,
-      "tourist": 65
-    },
-    {
-      "name": "Black Luxury",
-      "local": 60,
-      "tourist": 85
-    },
-    {
-      "name": "Car-only",
-      "local": 30,
-      "tourist": 45
-    },
-    {
-      "name": "Couple",
-      "local": 80,
-      "tourist": 110
-    },
-    {
-      "name": "Pre-wedding",
-      "local": 170,
-      "tourist": 200
-    }
-  ],
-  "budget": [
-    {
-      "item": "Outfits and equestrian collection",
-      "planned": 800,
-      "spent": 0
-    },
-    {
-      "item": "Horse care setup (vet, tack, shade, fencing)",
-      "planned": 650,
-      "spent": 0
-    },
-    {
-      "item": "Photo sets and landscaping",
-      "planned": 800,
-      "spent": 0
-    },
-    {
-      "item": "Changing room and guest area",
-      "planned": 400,
-      "spent": 0
-    },
-    {
-      "item": "Test shoots and content",
-      "planned": 250,
-      "spent": 0
-    },
-    {
-      "item": "Registration and landowner agreement",
-      "planned": 300,
-      "spent": 0
-    },
-    {
-      "item": "Branding, logo, launch ads",
-      "planned": 450,
-      "spent": 0
-    },
-    {
-      "item": "Safety (first aid, extinguisher)",
-      "planned": 50,
-      "spent": 0
-    }
-  ],
-  "tasks": [
-    {
-      "title": "Choose final name",
-      "phase": "Week 1",
-      "owner": "Owner",
-      "status": "doing"
-    },
-    {
-      "title": "Landowner agreement signed",
-      "phase": "Week 1",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Vet check on Horse 1",
-      "phase": "Week 1",
-      "owner": "Caretaker",
-      "status": "todo"
-    },
-    {
-      "title": "Order outfits and riding boots",
-      "phase": "Week 1",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Logo from designer",
-      "phase": "Week 2",
-      "owner": "Designer",
-      "status": "todo"
-    },
-    {
-      "title": "Build 3 photo sets and changing room",
-      "phase": "Week 2",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Social accounts and Google Maps pin",
-      "phase": "Week 2",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Photographer test shoots (3 candidates)",
-      "phase": "Week 3",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "First 10 videos posted",
-      "phase": "Week 3",
-      "owner": "Photographer",
-      "status": "todo"
-    },
-    {
-      "title": "Open bookings and creator invites",
-      "phase": "Week 4",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Gate 1: 40+ shoots/month, buy Horse 2",
-      "phase": "Month 2",
-      "owner": "Owner",
-      "status": "todo"
-    },
-    {
-      "title": "Gate 2: $800+ profit for 3 months",
-      "phase": "Month 6",
-      "owner": "Owner",
-      "status": "todo"
-    }
-  ],
-  "monthly": [],
-  "bookings": [],
-  "marketing": {
-    "followers": [
-      {
-        "channel": "TikTok",
-        "count": 0
-      },
-      {
-        "channel": "Facebook",
-        "count": 0
-      },
-      {
-        "channel": "Instagram",
-        "count": 0
-      },
-      {
-        "channel": "Telegram",
-        "count": 0
-      }
-    ],
-    "topVideo": {
-      "title": "",
-      "views": 0
-    },
-    "sources": [
-      {
-        "source": "TikTok",
-        "bookings": 0
-      },
-      {
-        "source": "Facebook",
-        "bookings": 0
-      },
-      {
-        "source": "Friends and referrals",
-        "bookings": 0
-      },
-      {
-        "source": "Hotels",
-        "bookings": 0
-      },
-      {
-        "source": "Tuk-tuk drivers",
-        "bookings": 0
-      }
-    ]
-  }
-}</script>
+<script id="fallback" type="application/json">{"demo": false, "project": {"name": "Maison Cavalier", "nameNote": "working name", "subtitle": "Horse photoshoot experience · Siem Reap", "launchDate": "", "capital": 8000, "breakEven": 1700, "monthlyGoal": 5000, "refreshSeconds": 60, "heroImage": "horse.jpg"}, "horses": [{"name": "Horse 1", "status": "available", "note": "Existing horse · vet check booked", "hoursToday": 1.5, "maxHours": 3, "restDay": "Monday", "nextVet": "2026-12-15", "video": ""}, {"name": "Horse 2", "status": "planned", "note": "Buy when 40+ shoots/month", "hoursToday": 0, "maxHours": 3, "restDay": "Tuesday", "nextVet": "", "video": ""}], "car": {"name": "Mercedes W140", "status": "available", "note": "Static prop only · detailing monthly"}, "packages": [{"name": "Photo Pass", "local": 6, "tourist": 8}, {"name": "Mini", "local": 25, "tourist": 35}, {"name": "Signature", "local": 45, "tourist": 65}, {"name": "Black Luxury", "local": 60, "tourist": 85}, {"name": "Car-only", "local": 30, "tourist": 45}, {"name": "Couple", "local": 80, "tourist": 110}, {"name": "Pre-wedding", "local": 170, "tourist": 200}], "budget": [{"item": "Outfits and equestrian collection", "planned": 800, "spent": 0}, {"item": "Horse care setup (vet, tack, shade, fencing)", "planned": 650, "spent": 0}, {"item": "Photo sets and landscaping", "planned": 800, "spent": 0}, {"item": "Changing room and guest area", "planned": 400, "spent": 0}, {"item": "Test shoots and content", "planned": 250, "spent": 0}, {"item": "Registration and landowner agreement", "planned": 300, "spent": 0}, {"item": "Branding, logo, launch ads", "planned": 450, "spent": 0}, {"item": "Safety (first aid, extinguisher)", "planned": 50, "spent": 0}], "tasks": [{"title": "Buy horse 1", "group": "purchases", "owner": "Fidel", "status": "done"}, {"title": "Buy horse 2", "group": "purchases", "owner": "Ula", "status": "todo"}, {"title": "Order outfits", "group": "purchases", "owner": "Hannah", "status": "todo"}, {"title": "Shoot first promo videos and photos", "group": "launch", "owner": "", "status": "todo"}, {"title": "Find a name for the project", "group": "launch", "owner": "", "status": "todo"}, {"title": "Make a logo", "group": "launch", "owner": "", "status": "todo"}, {"title": "Make the website", "group": "launch", "owner": "", "status": "todo"}], "monthly": [], "bookings": [], "marketing": {"followers": [{"channel": "TikTok", "count": 0}, {"channel": "Facebook", "count": 0}, {"channel": "Instagram", "count": 0}, {"channel": "Telegram", "count": 0}], "topVideo": {"title": "", "views": 0}, "sources": [{"source": "TikTok", "bookings": 0}, {"source": "Facebook", "bookings": 0}, {"source": "Friends and referrals", "bookings": 0}, {"source": "Hotels", "bookings": 0}, {"source": "Tuk-tuk drivers", "bookings": 0}]}, "sections": ["purchases", "investments", "tasks"], "investments": [{"item": "Horse 1", "amount": 1980, "paidBy": "Fidel", "date": ""}]}</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -480,13 +252,15 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 let D=null,S={},lastLoad=null;
 
 const SPOTS=[
- {id:'revenue',part:'Heart',label:'REVENUE',x:58.5,y:47.5,val:()=>money(S.rev),sub:()=>`of ${money(P().monthlyGoal)} goal this month`},
- {id:'plan',part:'Head',label:'VISION AND PLAN',x:69.6,y:23.5,val:()=>`${S.tasksDone}/${S.tasksAll} done`,sub:()=>S.launchText},
- {id:'bookings',part:'Shoulder',label:'BOOKINGS',x:55.4,y:36.5,val:()=>`${S.next7} booked`,sub:()=>'next 7 days'},
- {id:'packages',part:'Saddle',label:'PACKAGES',x:46,y:33.5,val:()=>S.topPkg||'–',sub:()=>'best seller this month'},
- {id:'budget',part:'Belly',label:'BUDGET AND CASH',x:47.5,y:51.5,val:()=>money(S.cash),sub:()=>'cash reserve'},
- {id:'marketing',part:'Hindquarters',label:'MARKETING',x:36,y:39,val:()=>num(S.followers)+' followers',sub:()=>'across all channels'},
- {id:'operations',part:'Legs',label:'STABLE',x:56.3,y:73,val:()=>S.horseLine,sub:()=>'horse 1 workload today'}
+ {id:'purchases',label:'PURCHASES',x:56.5,y:44,val:()=>`${S.pDone} of ${S.pAll} done`,sub:()=>S.pNext},
+ {id:'investments',label:'INVESTMENTS',x:46,y:45,val:()=>money(S.invested),sub:()=>'invested so far'},
+ {id:'tasks',label:'LAUNCH TASKS',x:36.5,y:40,val:()=>`${S.lDone} of ${S.lAll} done`,sub:()=>S.lNext},
+ {id:'revenue',label:'REVENUE',x:58.5,y:50,val:()=>money(S.rev),sub:()=>`of ${money(P().monthlyGoal)} goal this month`},
+ {id:'bookings',label:'BOOKINGS',x:62.5,y:31,val:()=>`${S.next7} booked`,sub:()=>'next 7 days'},
+ {id:'packages',label:'PACKAGES',x:46,y:33.5,val:()=>S.topPkg||'–',sub:()=>'best seller this month'},
+ {id:'budget',label:'BUDGET AND CASH',x:47.5,y:53,val:()=>money(S.cash),sub:()=>'cash reserve'},
+ {id:'marketing',label:'MARKETING',x:34,y:50,val:()=>num(S.followers)+' followers',sub:()=>'across all channels'},
+ {id:'operations',label:'STABLE',x:56.3,y:73,val:()=>S.horseLine,sub:()=>'horse 1 workload today'}
 ];
 
 function demoData(d){
@@ -531,8 +305,12 @@ function compute(){
   S.todayList=S.up.filter(b=>+parse(b.date)===+today);
   const cnt={};month.forEach(b=>{cnt[b.package]=(cnt[b.package]||0)+1});S.mix=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);S.topPkg=S.mix[0]?.[0];
   S.spent=D.budget.reduce((a,b)=>a+(+b.spent||0),0);S.cash=p.capital-S.spent;
-  S.tasksDone=D.tasks.filter(t=>t.status==='done').length;S.tasksAll=D.tasks.length;
-  const dd=Math.round((parse(p.launchDate)-today)/864e5);S.launchText=dd>0?`launch in ${dd} days`:dd===0?'launch today':`open ${-dd} days`;
+  const grp=g=>D.tasks.filter(t=>(t.group||'launch')===g);const pt=grp('purchases'),lt=grp('launch');
+  S.pAll=pt.length;S.pDone=pt.filter(t=>t.status==='done').length;const pn=pt.find(t=>t.status!=='done');S.pNext=pn?`Next: ${pn.title}${pn.owner?' ('+pn.owner+')':''}`:'All done';
+  S.lAll=lt.length;S.lDone=lt.filter(t=>t.status==='done').length;const ln=lt.find(t=>t.status!=='done');S.lNext=ln?`Next: ${ln.title}`:'All done';
+  S.pt=pt;S.lt=lt;S.inv=D.investments||[];S.invested=S.inv.reduce((a,b)=>a+(+b.amount||0),0);
+  S.tasksDone=D.tasks.filter(t=>t.status==='done').length;S.tasksAll=D.tasks.length;const nt=D.tasks.find(t=>t.status!=='done');S.nextTask=nt?`Next: ${nt.title} (${nt.owner})`:'All done';
+  const dd=p.launchDate?Math.round((parse(p.launchDate)-today)/864e5):null;S.launchText=dd===null?'':dd>0?`launch in ${dd} days`:dd===0?'launch today':`open ${-dd} days`;
   const h=D.horses[0]||{};S.horseLine=`${h.hoursToday||0}h of ${h.maxHours||3}h`;
   S.followers=(D.marketing?.followers||[]).reduce((a,f)=>a+(+f.count||0),0);
 }
@@ -543,7 +321,7 @@ function render(){
   $('psub').textContent=p.subtitle||'';
   $('demo').hidden=!D.demo;
   if(p.heroImage&&$('hero').getAttribute('src')!==p.heroImage)$('hero').src=p.heroImage;
-  $('countdown').textContent=S.launchText.replace('launch ','');
+  $('countdown').textContent=S.launchText.replace('launch ','');$('countdown').parentElement.hidden=!S.launchText;
   if(!$('spots').childElementCount)buildSpots();
   cards.forEach(c=>fillCard(c));
 
@@ -582,19 +360,27 @@ function render(){
   $('sources').innerHTML=mk.sources.map(s=>`<div class="hbar"><span>${esc(s.source)}</span><div class="meter"><i data-w="${(+s.bookings||0)/sm*100}"></i></div><b>${num(+s.bookings||0)}</b></div>`).join('');
   $('topvid').textContent=mk.topVideo?.title?`Top video: “${mk.topVideo.title}”, ${num(mk.topVideo.views)} views`:'Add your top video in data.json';
 
-  setMeter($('m-tasks'),S.tasksDone/S.tasksAll);$('tasks-s').textContent=`${S.tasksDone} of ${S.tasksAll} done · ${S.launchText}`;
-  $('tasks').innerHTML=D.tasks.map(t=>`<div class="task ${esc(t.status)}"><span class="box" aria-hidden="true"></span><span class="tt">${esc(t.title)}<span class="sub"> · ${esc(t.owner||'')}</span></span><span class="ph">${esc(t.phase||'')}</span></div>`).join('');
+  const trow=t=>`<div class="task ${esc(t.status)}"><span class="box" aria-hidden="true"></span><span class="tt">${esc(t.title)}</span><span class="ph">${t.owner?esc(t.owner):'Owner not set'}</span></div>`;
+  count($('k-pdone'),S.pDone,n=>`${Math.round(n)} of ${S.pAll}`);setMeter($('m-p'),S.pAll?S.pDone/S.pAll:0);$('k-p-s').textContent=S.pNext;
+  $('plist').innerHTML=S.pt.map(trow).join('')||'<div class="empty">No purchases yet.</div>';
+  count($('k-inv'),S.invested,money);setMeter($('m-inv'),S.invested/p.capital);$('k-inv-s').textContent=`of ${money(p.capital)} starting capital · ${money(p.capital-S.invested)} left`;
+  $('invlist').innerHTML=S.inv.map(x=>`<tr><td>${esc(x.item)}</td><td>${esc(x.paidBy||'')}</td><td>${esc(x.date||'–')}</td><td class="n">${money(+x.amount||0)}</td></tr>`).join('')+`<tr><td><b style="font-weight:500">Total</b></td><td></td><td></td><td class="n"><b style="font-weight:500">${money(S.invested)}</b></td></tr>`;
+  setMeter($('m-tasks'),S.lAll?S.lDone/S.lAll:0);$('tasks-s').textContent=`${S.lDone} of ${S.lAll} done`;
+  $('tasklist').innerHTML=S.lt.map(trow).join('');
   if(!$('calc').dataset.ready)buildCalc();
+  applySections();
   revealAll(false);
 }
+const on=id=>!D.sections||D.sections.includes(id);
+function applySections(){SPOTS.forEach((s,i)=>{const v=on(s.id);document.querySelectorAll(`[data-i="${i}"]`).forEach(e=>e.style.display=v?'':'none');const sec=$(s.id);if(sec)sec.style.display=v?'':'none'})}
 
 /* hero interactions */
 const stage=$('stage'),wrap=$('wrap'),cards=[];
 function buildSpots(){
-  $('spots').innerHTML=SPOTS.map((s,i)=>`<button class="spot" type="button" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="${s.part}: open ${s.label.toLowerCase()}"><i></i></button>`).join('');
-  $('cards').innerHTML=SPOTS.map((s,i)=>`<div class="card${s.x>52?'':' left'}" id="card${i}" style="${s.x>52?`left:calc(${s.x}% + 14px)`:`right:calc(${100-s.x}% + 14px)`};top:${s.y}%;margin-top:-2.4rem"><span class="ln"></span><div class="bx"><small>${s.part.toUpperCase()} · ${s.label}</small><b></b><span></span></div></div>`).join('');
+  $('spots').innerHTML=SPOTS.map((s,i)=>`<button class="spot" type="button" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="Open ${s.label.toLowerCase()}"><i></i></button>`).join('');
+  $('cards').innerHTML=SPOTS.map((s,i)=>`<div class="card${s.x>52?'':' left'}" id="card${i}" style="${s.x>52?`left:calc(${s.x}% + 14px)`:`right:calc(${100-s.x}% + 14px)`};top:${s.y}%;margin-top:-2.4rem"><span class="ln"></span><div class="bx"><small>${s.label}</small><b></b><span></span></div></div>`).join('');
   SPOTS.forEach((s,i)=>cards.push(i));
-  $('legend').innerHTML=SPOTS.map((s,i)=>`<button type="button" data-i="${i}">${s.part} · ${s.label.charAt(0)+s.label.slice(1).toLowerCase()}</button>`).join('');
+  $('legend').innerHTML=SPOTS.map((s,i)=>`<button type="button" data-i="${i}">${s.label.charAt(0)+s.label.slice(1).toLowerCase()}</button>`).join('');
   document.querySelectorAll('.spot,#legend button').forEach(b=>{
     b.addEventListener('mouseenter',()=>showCard(+b.dataset.i));b.addEventListener('focus',()=>showCard(+b.dataset.i));
     b.addEventListener('mouseleave',()=>hideCards());b.addEventListener('blur',()=>hideCards());
@@ -668,7 +454,7 @@ function calc(){fields.forEach(([k,,,,,u])=>$('v-'+k).textContent=u==='$'?money(
 
 /* TV tour */
 let touring=false,tourTimer=null,tourIdx=0,idleTimer=null;
-function tourStep(){if(!touring)return;const i=tourIdx%SPOTS.length;tourIdx++;
+function tourStep(){if(!touring)return;const act=SPOTS.map((s,i)=>i).filter(i=>on(SPOTS[i].id));if(!act.length)return;const i=act[tourIdx%act.length];tourIdx++;
   toTop();setTimeout(()=>{if(!touring)return;showCard(i);setTimeout(()=>{if(!touring)return;openSpot(i,()=>{tourTimer=setTimeout(tourStep,9000)})},2600)},1200)}
 function startTour(){touring=true;$('tour').classList.add('on');$('tour').textContent='Stop tour';tourStep()}
 function stopTour(){if(!touring)return;touring=false;clearTimeout(tourTimer);$('tour').classList.remove('on');$('tour').textContent='TV tour'}
