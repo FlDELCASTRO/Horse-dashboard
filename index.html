@@ -466,7 +466,7 @@ function tourStep(){if(!touring)return;const act=SPOTS.map((s,i)=>i).filter(i=>o
 function startTour(){touring=true;$('tour').classList.add('on');$('tour').textContent='Stop tour';tourStep()}
 function stopTour(){if(!touring)return;touring=false;clearTimeout(tourTimer);$('tour').classList.remove('on');$('tour').textContent='TV tour'}
 $('tour').onclick=()=>touring?stopTour():startTour();
-const resetIdle=()=>{clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(!touring)startTour()},120000)};
+const resetIdle=()=>{};
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(touring&&e.target.id!=='tour')stopTour();resetIdle()},{passive:true}));
 resetIdle();
 
